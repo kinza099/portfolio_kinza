@@ -1437,6 +1437,181 @@ body, .htb-navbar, .player-card, .telemetry-card, .project-card, .experience-car
 }
 
 /* ==========================================================================
+   8J. UNIVERSAL PHONE & MULTI-DEVICE RESPONSIVE HARDENING (320px - 1024px)
+   ========================================================================== */
+section, header, footer, main {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    .hero-grid > *,
+    .spec-telemetry > *,
+    .player-card,
+    .telemetry-card,
+    .defense-gauge-card,
+    .bento-cube-card {
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 0.85rem !important;
+    }
+
+    /* Fix Hero Card inner overflow on 320px-430px phones */
+    .player-card {
+        padding: 1.15rem 1rem !important;
+        gap: 0.9rem !important;
+    }
+
+    .card-hud-header,
+    .card-hud-id,
+    .card-hud-badges,
+    .player-profile-row,
+    .player-details,
+    .player-bio,
+    .rank-progress-block,
+    .hero-cta-group {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100%;
+    }
+
+    .card-hud-id {
+        white-space: normal !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        font-size: 0.66rem !important;
+        line-height: 1.4;
+    }
+
+    .telemetry-item {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .telemetry-value {
+        min-width: 0 !important;
+        flex: 1 1 0%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.74rem !important;
+    }
+
+    .telemetry-label {
+        min-width: 76px !important;
+        flex-shrink: 0;
+        font-size: 0.65rem !important;
+    }
+
+    /* Fix Projects Filter Tabs & Search Icon Alignment */
+    .projects-toolbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        gap: 0.75rem !important;
+    }
+
+    .projects-toolbar .filter-tabs {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        gap: 0.4rem !important;
+        padding-bottom: 0 !important;
+    }
+
+    .projects-toolbar .filter-btn {
+        font-size: 0.66rem !important;
+        padding: 0.38rem 0.72rem !important;
+    }
+
+    .project-search-wrap {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        position: relative !important;
+    }
+
+    .project-search-icon {
+        position: absolute !important;
+        left: 0.9rem !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+    }
+
+    /* Fix Terminal ASCII Banner & Input Row on Phones */
+    .terminal-window,
+    .terminal-body,
+    .terminal-output {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .term-output-line.term-banner {
+        font-size: 0.42rem !important;
+        line-height: 1.15 !important;
+        overflow-x: auto !important;
+        max-width: 100% !important;
+    }
+
+    .terminal-input-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 0.35rem !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .term-prompt {
+        font-size: 0.72rem !important;
+        white-space: nowrap !important;
+    }
+
+    #terminalInput,
+    .term-input {
+        flex: 1 1 180px !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 16px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding: 0 0.65rem !important;
+    }
+
+    .term-output-line.term-banner {
+        font-size: 0.35rem !important;
+    }
+
+    .player-details h1 {
+        font-size: 1.42rem !important;
+    }
+
+    .htb-btn {
+        font-size: 0.74rem !important;
+        padding: 0.72rem 0.85rem !important;
+    }
+}
+
+/* ==========================================================================
    8C. MODERN UI/UX & INTERACTIVE LAYOUT OVERHAUL
    ========================================================================== */
 /* Subtler ambient Matrix canvas + soft radial glow for modern 3D Bento feel */
