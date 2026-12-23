@@ -118,7 +118,12 @@ class MatrixCanvas {
 
     loop() {
         if (!this.active) return;
-        this.ctx.fillStyle = "rgba(5, 8, 17, 0.12)";
+        const themeColors = window.__THEME_MATRIX__ || {
+            fade: "rgba(7, 11, 18, 0.16)",
+            primary: "rgba(147, 197, 253, 0.72)",
+            secondary: "rgba(96, 165, 250, 0.55)"
+        };
+        this.ctx.fillStyle = themeColors.fade;
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
         this.ctx.font = `${this.fontSize}px 'JetBrains Mono', monospace`;
@@ -132,9 +137,9 @@ class MatrixCanvas {
             if (rand > 0.95) {
                 this.ctx.fillStyle = "#FFFFFF";
             } else if (rand > 0.55) {
-                this.ctx.fillStyle = "rgba(0, 242, 254, 0.75)";
+                this.ctx.fillStyle = themeColors.primary;
             } else {
-                this.ctx.fillStyle = "rgba(16, 185, 129, 0.65)";
+                this.ctx.fillStyle = themeColors.secondary;
             }
 
             this.ctx.fillText(text, x, y);
@@ -159,9 +164,10 @@ function initTypewriter() {
     if (!el) return;
 
     const phrases = [
-        "Cybersecurity Analyst & Instructor",
+        "Cybersecurity Analyst & Researcher",
+        "Blockchain & Web3 Developer",
+        "Technical Instructor & Educator",
         "IT Professional",
-        "Python & Ethical Hacking Educator",
         "BS Cyber Security @ MUET Jamshoro (2022–2026)",
         "Ethical Hacking & Penetration Testing",
         "Network Security & Vulnerability Assessment"
@@ -243,14 +249,14 @@ function renderStats() {
 }
 
 // ==========================================================================
-// 5. WORK EXPERIENCE (ALL 5 ROLES)
+// 5. WORK EXPERIENCE (ALL 3 ROLES)
 // ==========================================================================
 function renderExperience() {
     const container = document.getElementById("experienceContainer");
     if (!container) return;
 
     container.innerHTML = HTB_DATA.experience.map((exp, idx) => `
-        <div class="experience-card">
+        <div class="experience-card" data-step="0${idx + 1}">
             <div class="exp-header">
                 <div>
                     <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--cyber-cyan);letter-spacing:0.12em;margin-bottom:0.35rem;">
@@ -271,11 +277,12 @@ function renderExperience() {
 }
 
 // ==========================================================================
-// 6. TECHNICAL PROJECTS (ALL 9 PROJECTS)
+// 6. TECHNICAL PROJECTS (ALL 16 PROJECTS)
 // ==========================================================================
 let currentProjectFilter = "all";
+let currentProjectSearch = "";
 
-function renderProjects(filter = "all") {
+function renderProjects(filter = currentProjectFilter, search = currentProjectSearch) {
     const grid = document.getElementById("projectsGrid");
     if (!grid) return;
 
@@ -289,33 +296,64 @@ function renderProjects(filter = "all") {
         );
     }
 
-    grid.innerHTML = items.map(p => `
-        <div class="project-card" data-id="${p.id}">
-            <div>
-                <div class="project-card-header">
-                    <span class="project-cat">${p.category}</span>
-                    <span class="project-date-pill">${p.date}</span>
+    if (search && search.trim() !== "") {
+        const q = search.trim().toLowerCase();
+        items = items.filter(p =>
+            p.title.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.techStack.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.tags.some(t => t.toLowerCase().includes(q))
+        );
+    }
+
+    if (items.length === 0) {
+        grid.innerHTML = `
+            <div style="grid-column:1/-1;text-align:center;padding:3rem 1.5rem;background:var(--bg-card);border:1px dashed var(--border-color);border-radius:16px;">
+                <span class="material-symbols-outlined" style="font-size:2.4rem;color:var(--cyber-cyan);margin-bottom:0.5rem;">search_off</span>
+                <div style="font-family:var(--font-mono);color:var(--text-primary);font-size:0.95rem;margin-bottom:0.35rem;">No matching projects found</div>
+                <div style="color:var(--text-muted);font-size:0.82rem;">Try clearing your search or switching category tabs.</div>
+            </div>
+        `;
+        return;
+    }
+
+    const getCatIcon = (cat) => {
+        const c = cat.toLowerCase();
+        if (c.includes("web3") || c.includes("blockchain")) return "token";
+        if (c.includes("ai") || c.includes("vision") || c.includes("data")) return "neurology";
+        if (c.includes("forensic")) return "fingerprint";
+        if (c.includes("network")) return "lan";
+        if (c.includes("web")) return "code";
+        return "shield";
+    };
+
+    grid.innerHTML = items.map((p, idx) => `
+        <div class="project-card project-card-split" data-id="${p.id}">
+            <div class="project-visual-col">
+                <div class="project-icon-tile">
+                    <span class="material-symbols-outlined">${getCatIcon(p.category)}</span>
+                </div>
+                <span class="project-index-num">#${String(idx + 1).padStart(2, "0")}</span>
+                <span class="project-date-mini">${p.date}</span>
+            </div>
+            <div class="project-body-col">
+                <div class="project-card-top">
+                    <span class="project-cat-badge">${p.category}</span>
                 </div>
                 <h3 class="project-title">${p.title}</h3>
-                <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--htb-green);margin-bottom:0.6rem;">
-                    [${p.techStack}]
-                </div>
                 <p class="project-desc">${p.description}</p>
-                
-                <div class="project-metrics">
-                    <span class="material-symbols-outlined" style="font-size:1rem;color:var(--htb-green);margin-right:0.3rem;">lightbulb</span>
-                    <span>${p.useCase}</span>
-                </div>
 
                 <div class="project-tags">
-                    ${p.tags.map(t => `<span class="vector-tag">${t}</span>`).join("")}
+                    ${p.tags.slice(0, 4).map(t => `<span class="vector-tag">${t}</span>`).join("")}
                 </div>
-            </div>
 
-            <div class="project-footer">
-                <button class="btn-writeup" onclick="openProjectModal('${p.id}')">
-                    PROJECT INTEL →
-                </button>
+                <div class="project-footer">
+                    <button class="btn-writeup" onclick="openProjectModal('${p.id}')">
+                        INSPECT INTEL →
+                    </button>
+                    ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="btn-writeup" style="text-decoration:none;border-color:var(--border-light);color:var(--cyber-cyan);">GITHUB ↗</a>` : `<span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);">LOCAL / CV</span>`}
+                </div>
             </div>
         </div>
     `).join("");
@@ -329,9 +367,17 @@ function initProjectFilterTabs() {
             tab.classList.add("active");
             currentProjectFilter = tab.getAttribute("data-filter");
             if (window.soundFX) window.soundFX.playClick(750);
-            renderProjects(currentProjectFilter);
+            renderProjects(currentProjectFilter, currentProjectSearch);
         });
     });
+
+    const searchInput = document.getElementById("projectSearchInput");
+    if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+            currentProjectSearch = e.target.value;
+            renderProjects(currentProjectFilter, currentProjectSearch);
+        });
+    }
 }
 
 function openProjectModal(id) {
@@ -369,9 +415,9 @@ function openProjectModal(id) {
 
             <h4>CODE REPOSITORY</h4>
             <p style="font-size:0.85rem;">
-                View source implementations on Kinza's GitHub: 
-                <a href="${HTB_DATA.profile.socials.github}" target="_blank" style="color:var(--htb-cyan);text-decoration:underline;">
-                    ${HTB_DATA.profile.socials.github}
+                View source implementation on GitHub: 
+                <a href="${p.repo || HTB_DATA.profile.socials.github}" target="_blank" rel="noopener noreferrer" style="color:var(--htb-cyan);text-decoration:underline;word-break:break-all;">
+                    ${p.repo || HTB_DATA.profile.socials.github}
                 </a>
             </p>
         </div>

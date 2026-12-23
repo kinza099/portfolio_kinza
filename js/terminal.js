@@ -25,11 +25,11 @@ class HtbTerminal {
                 action: () => this.cmdEducation()
             },
             experience: {
-                desc: "Show 5 professional roles (Tutor, NAVTTC, Rynex Security, Icreativez...)",
+                desc: "Show 3 professional roles (Blue Team Lead, PHP/Laravel, Awareness)",
                 action: () => this.cmdExperience()
             },
             projects: {
-                desc: "List all 9 technical projects from CV",
+                desc: "List all 16 technical projects",
                 action: () => this.cmdProjects()
             },
             skills: {
@@ -37,7 +37,7 @@ class HtbTerminal {
                 action: () => this.cmdSkills()
             },
             certs: {
-                desc: "List all 12 verified certifications and credentials",
+                desc: "List all 13 verified certifications and credentials",
                 action: () => this.cmdCerts()
             },
             nmap: {
@@ -199,6 +199,8 @@ DEGREE     : ${p.degree}
 UNIVERSITY : ${p.university} (${p.duration})
 GITHUB     : ${p.socials.github}
 LINKEDIN   : ${p.socials.linkedin}
+CREDLY     : ${p.socials.credly}
+HACKERRANK : ${p.socials.hackerrank}
 
 PROFESSIONAL SUMMARY:
 ${p.bio}
@@ -221,7 +223,7 @@ COURSEWORK  : ${ed.coursework}
     }
 
     cmdExperience() {
-        let text = "<strong>PROFESSIONAL WORK EXPERIENCE (5 ROLES):</strong><br><br>";
+        let text = "<strong>PROFESSIONAL WORK EXPERIENCE (3 ROLES):</strong><br><br>";
         HTB_DATA.experience.forEach(exp => {
             text += `  [ROLE] <span class="term-line-success">${exp.role}</span><br>`;
             text += `         Organization: <strong>${exp.organization}</strong> | Period: ${exp.duration} | Location: ${exp.location}<br>`;
@@ -246,7 +248,7 @@ COURSEWORK  : ${ed.coursework}
     }
 
     cmdProjects() {
-        let text = "<strong>TECHNICAL PROJECTS (9 PROJECTS):</strong><br><br>";
+        let text = "<strong>TECHNICAL PROJECTS (16 PROJECTS):</strong><br><br>";
         HTB_DATA.projects.forEach(proj => {
             text += `  [PROJECT] <span class="term-line-success">${proj.title}</span> (${proj.techStack} • ${proj.date})<br>`;
             text += `            ${proj.description}<br>`;

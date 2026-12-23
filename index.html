@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="hex-ice">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kinza Bughio // Cybersecurity Analyst & Instructor</title>
+    <title>Kinza Bughio // Cybersecurity Analyst, Researcher & Instructor</title>
     <meta name="description" content="Official portfolio of Kinza Bughio - Cybersecurity Analyst, Instructor, and BS Cyber Security student at MUET Jamshoro.">
     <meta name="theme-color" content="#050811">
 
@@ -11,8 +11,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     
     <!-- Modern Cyber Hacker Stylesheets -->
-    <link rel="stylesheet" href="css/modern-cyber.css?v=20260918_07">
-    <link rel="stylesheet" href="css/interactions.css?v=20260918_07">
+    <link rel="stylesheet" href="css/modern-cyber.css?v=20261223_13">
+    <link rel="stylesheet" href="css/interactions.css?v=20261223_13">
 
     <!-- Favicon (Cyber Teal Hex) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,28 95,72 50,95 5,72 5,28%22 fill=%22%2300F2FE%22/><polygon points=%2250,22 78,36 78,64 50,78 22,64 22,36%22 fill=%22%23050811%22/><circle cx=%2250%22 cy=%2250%22 r=%2210%22 fill=%22%2310B981%22/></svg>">
@@ -29,6 +29,18 @@
     <canvas id="matrixCanvas"></canvas>
     <div class="cyber-grid-overlay"></div>
 
+    <!-- Floating Right-Edge Page / Slide Navigation Rail -->
+    <aside class="slide-nav-rail" id="slideNavRail" aria-label="Section Slide Navigation">
+        <button class="slide-dot active" data-target="profile" aria-label="Profile"><span class="slide-dot-label">01 Profile</span></button>
+        <button class="slide-dot" data-target="architecture" aria-label="3D Core"><span class="slide-dot-label">02 3D Core</span></button>
+        <button class="slide-dot" data-target="experience" aria-label="Experience"><span class="slide-dot-label">03 Experience</span></button>
+        <button class="slide-dot" data-target="projects" aria-label="Projects"><span class="slide-dot-label">04 Projects</span></button>
+        <button class="slide-dot" data-target="skills" aria-label="Skills"><span class="slide-dot-label">05 Skills</span></button>
+        <button class="slide-dot" data-target="certs" aria-label="Certs"><span class="slide-dot-label">06 Certs</span></button>
+        <button class="slide-dot" data-target="terminal" aria-label="Terminal"><span class="slide-dot-label">07 Terminal</span></button>
+        <button class="slide-dot" data-target="contact" aria-label="Contact"><span class="slide-dot-label">08 Contact</span></button>
+    </aside>
+
     <!-- ==========================================================================
          TOP NAVIGATION HUD
          ========================================================================== -->
@@ -41,7 +53,7 @@
                 </div>
                 <div class="brand-text">
                     <span class="brand-name">KINZA BUGHIO</span>
-                    <span class="brand-rank">CYBERSECURITY ANALYST</span>
+                    <span class="brand-rank">CYBERSECURITY ANALYST & RESEARCHER</span>
                 </div>
             </a>
 
@@ -93,8 +105,9 @@
                             OPERATOR ID: KB-CYBER-099 // SECURITY CLEARANCE: VERIFIED
                         </div>
                         <div class="card-hud-badges">
-                            <span class="badge-tag badge-omniscient">CYBERSECURITY</span>
-                            <span class="badge-tag badge-vip">ANALYST & INSTRUCTOR</span>
+                            <span class="badge-tag badge-omniscient">CYBERSECURITY ANALYST & RESEARCHER</span>
+                            <span class="badge-tag badge-vip">BLOCKCHAIN DEVELOPER</span>
+                            <span class="badge-tag badge-omniscient">INSTRUCTOR</span>
                         </div>
                     </div>
 
@@ -118,7 +131,7 @@
                     </div>
 
                     <p class="player-bio">
-                        Detail-oriented Cybersecurity Analyst with 3+ years of teaching and practical experience in cybersecurity, computer science, ICT, programming, and networking. Skilled in ethical hacking, penetration testing, secure coding, vulnerability assessment, and tools including Nmap, Burp Suite, Wireshark, Metasploit, and Kali Linux. Strong ability to analyze security concepts and explain complex technical topics through clear, practical instruction. Holds a Bachelor's degree in Cyber Security.
+                        I am a Cybersecurity Analyst & Researcher, Full-Stack & Blockchain Developer, and Technical Educator pursuing a BS in Cyber Security at MUET Jamshoro. Alongside leading Blue Team initiatives at Rynex Security and building secure PHP/Laravel, Python (Flask/Django), and Ethereum Solidity Web3 applications, I teach programming, ICT, and cybersecurity fundamentals to students and academic communities. From penetration testing, digital forensics, and machine learning-based malware detection to full-stack software engineering, I bring together hands-on technical execution, analytical problem-solving, and clear instruction across my work.
                     </p>
 
                     <!-- Education Bar -->
@@ -146,12 +159,8 @@
                         </a>
                         <a href="#projects" class="htb-btn htb-btn-secondary">
                             <span class="material-symbols-outlined" style="font-size:1.15rem;">code</span>
-                            VIEW 9 PROJECTS
+                            VIEW 16 PROJECTS
                         </a>
-                        <button class="htb-btn htb-btn-secondary" onclick="window.print()" title="Print / Save Official Intel Dossier">
-                            <span class="material-symbols-outlined" style="font-size:1.15rem;">description</span>
-                            DOSSIER / CV
-                        </button>
                         <a href="#terminal" class="htb-btn htb-btn-accent">
                             <span class="material-symbols-outlined" style="font-size:1.15rem;">terminal</span>
                             SPAWN TERMINAL
@@ -192,8 +201,13 @@
                             </div>
                             <div class="telemetry-item">
                                 <span class="material-symbols-outlined" style="font-size:1.2rem;color:var(--cyber-emerald);">verified</span>
-                                <span class="telemetry-label">EXPERIENCE:</span> 
-                                <span class="telemetry-value" style="color:var(--cyber-emerald);font-weight:700;">3+ Years Cyber & Teaching</span>
+                                <span class="telemetry-label">CREDLY:</span> 
+                                <a href="https://www.credly.com/users/kinza-bughio/badges/credly" target="_blank" rel="noopener noreferrer" class="telemetry-value" style="color:var(--cyber-emerald);">credly.com/users/kinza-bughio</a>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="material-symbols-outlined" style="font-size:1.2rem;color:var(--cyber-cyan);">code</span>
+                                <span class="telemetry-label">HACKERRANK:</span> 
+                                <a href="https://www.hackerrank.com/profile/kinzapython" target="_blank" rel="noopener noreferrer" class="telemetry-value">hackerrank.com/profile/kinzapython</a>
                             </div>
                         </div>
                     </div>
@@ -226,6 +240,22 @@
                             </div>
                             <div class="defense-track"><div class="defense-fill" style="width:92%;background:linear-gradient(90deg, var(--cyber-purple), var(--cyber-cyan));"></div></div>
                         </div>
+                    </div>
+
+                    <div class="bento-cube-card" id="bentoCubeCard" title="Interactive 3D Security Core">
+                        <div class="cube-holo-ring cube-holo-ring-1"></div>
+                        <div class="cube-holo-ring cube-holo-ring-2"></div>
+                        <div class="bento-cube-scene">
+                            <div class="bento-cube" id="interactive3DCube">
+                                <div class="bento-cube-face front"></div>
+                                <div class="bento-cube-face back"></div>
+                                <div class="bento-cube-face right"></div>
+                                <div class="bento-cube-face left"></div>
+                                <div class="bento-cube-face top"></div>
+                                <div class="bento-cube-face bottom"></div>
+                            </div>
+                        </div>
+                        <div class="bento-cube-caption">ANALYZE • SECURE • BUILD</div>
                     </div>
 
                     <div class="quick-shell-card">
@@ -262,7 +292,62 @@
     </header>
 
     <!-- ==========================================================================
-         WORK EXPERIENCE (ALL 5 ROLES)
+         SCROLL-TRIGGERED INTERACTIVE 3D GLOBE & CAPABILITIES SHOWCASE
+         ========================================================================== -->
+    <section class="globe-showcase-section" id="architecture">
+        <div class="container">
+            <div class="globe-showcase-card slide-zoom-in">
+                <div class="globe-canvas-wrap">
+                    <canvas id="interactiveGlobeCanvas" width="260" height="260" aria-label="Interactive 3D Cyber Globe"></canvas>
+                </div>
+                <div class="globe-center-copy">
+                    <span class="section-tag" style="margin-bottom:0.6rem;display:inline-flex;">
+                        <span class="material-symbols-outlined" style="font-size:1rem;color:var(--cyber-cyan);">public</span>
+                        [INTERACTIVE ARCHITECTURE // 3D CORE]
+                    </span>
+                    <h3>Security Engineering Meets Full-Stack Craft</h3>
+                    <p>
+                        Combining Blue Team defense, machine-learning malware analysis, Web3 integrity systems, and practical technical education into resilient software.
+                    </p>
+                    <a href="#projects" class="htb-btn htb-btn-primary" style="display:inline-flex;">
+                        EXPLORE 16 PROJECTS →
+                    </a>
+                </div>
+                <div class="globe-pillars">
+                    <div class="globe-pillar-item">
+                        <div class="globe-pillar-icon">
+                            <span class="material-symbols-outlined">shield_lock</span>
+                        </div>
+                        <div>
+                            <div class="globe-pillar-title">DEFENSIVE & BLUE TEAM</div>
+                            <div class="globe-pillar-desc">Threat analysis, digital forensics, and vulnerability assessment.</div>
+                        </div>
+                    </div>
+                    <div class="globe-pillar-item">
+                        <div class="globe-pillar-icon">
+                            <span class="material-symbols-outlined">deployed_code</span>
+                        </div>
+                        <div>
+                            <div class="globe-pillar-title">SECURE FULL-STACK</div>
+                            <div class="globe-pillar-desc">Python (Flask/Django), PHP/Laravel, and Ethereum Solidity dApps.</div>
+                        </div>
+                    </div>
+                    <div class="globe-pillar-item">
+                        <div class="globe-pillar-icon">
+                            <span class="material-symbols-outlined">co_present</span>
+                        </div>
+                        <div>
+                            <div class="globe-pillar-title">PRACTICAL INSTRUCTION</div>
+                            <div class="globe-pillar-desc">Simplifying cybersecurity, ICT, and programming concepts.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         WORK EXPERIENCE (ALL 3 ROLES)
          ========================================================================== -->
     <section class="section-wrapper" id="experience">
         <div class="container">
@@ -273,8 +358,24 @@
                         [02 // OPERATIONAL CHRONOLOGY & ROLES]
                     </span>
                     <h2 class="section-heading">Professional Experience</h2>
-                    <p class="section-desc">University-level tutoring, national technical training instruction, cybersecurity internships, and secure web application development.</p>
+                    <p class="section-desc">Cybersecurity Blue Team leadership, secure full-stack web development, and cybersecurity awareness facilitation.</p>
                 </div>
+            </div>
+
+            <!-- Interactive 3D Double-Helix Timeline Graphic -->
+            <div class="graphic-3d-banner slide-from-left">
+                <div class="graphic-3d-canvas-box">
+                    <canvas id="exp3DCanvas" width="140" height="140" aria-label="Interactive 3D Cyber Helix"></canvas>
+                </div>
+                <div class="banner-copy-spaced" style="flex:1;">
+                    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--cyber-cyan);letter-spacing:0.12em;margin-bottom:0.25rem;">
+                        [OPERATIONAL TELEMETRY // 3D TIMELINE STREAM]
+                    </div>
+                    <div style="font-size:0.88rem;color:var(--text-secondary);">
+                        Blue Team leadership, secure Laravel/PHP engineering, and cybersecurity awareness delivery.
+                    </div>
+                </div>
+                <span class="badge-tag badge-omniscient" style="white-space:nowrap;">3 ROLES ACTIVE</span>
             </div>
 
             <div class="experience-list" id="experienceContainer">
@@ -299,13 +400,36 @@
                 </div>
             </div>
 
-            <!-- Filter Tabs -->
-            <div class="filter-tabs">
-                <button class="filter-btn active" data-filter="all">ALL PROJECTS (9)</button>
-                <button class="filter-btn" data-filter="Cybersecurity">CYBERSECURITY</button>
-                <button class="filter-btn" data-filter="Flask">PYTHON & FLASK</button>
-                <button class="filter-btn" data-filter="PHP">PHP & MYSQL</button>
-                <button class="filter-btn" data-filter="AI">AI & OPENCV</button>
+            <!-- Interactive 3D Project Architecture Graphic -->
+            <div class="graphic-3d-banner slide-zoom-in">
+                <div class="graphic-3d-canvas-box">
+                    <canvas id="project3DCanvas" width="140" height="140" aria-label="Interactive 3D Project Lattice"></canvas>
+                </div>
+                <div class="banner-copy-spaced" style="flex:1;">
+                    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--cyber-cyan);letter-spacing:0.12em;margin-bottom:0.25rem;">
+                        [LIVE 3D ARCHITECTURE // 16 DEPLOYED SYSTEMS]
+                    </div>
+                    <div style="font-size:0.88rem;color:var(--text-secondary);">
+                        Interconnected engineering across <strong style="color:var(--text-primary);">AI Malware Detection</strong>, <strong style="color:var(--text-primary);">Ethereum Web3</strong>, <strong style="color:var(--text-primary);">Digital Forensics</strong>, and <strong style="color:var(--text-primary);">Network Security</strong>.
+                    </div>
+                </div>
+                <span class="badge-tag badge-omniscient" style="white-space:nowrap;">16 SYSTEMS</span>
+            </div>
+
+            <!-- Projects Toolbar: Filter Tabs + Live Search -->
+            <div class="projects-toolbar">
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">ALL PROJECTS (16)</button>
+                    <button class="filter-btn" data-filter="Cybersecurity">CYBERSECURITY</button>
+                    <button class="filter-btn" data-filter="Web3">WEB3 & BLOCKCHAIN</button>
+                    <button class="filter-btn" data-filter="Flask">PYTHON & FLASK</button>
+                    <button class="filter-btn" data-filter="PHP">PHP & MYSQL</button>
+                    <button class="filter-btn" data-filter="AI">AI & ML</button>
+                </div>
+                <div class="project-search-wrap">
+                    <span class="material-symbols-outlined project-search-icon">search</span>
+                    <input type="text" id="projectSearchInput" class="project-search-input" placeholder="Search projects, stack, tags..." aria-label="Search projects">
+                </div>
             </div>
 
             <!-- Projects Grid -->
@@ -331,6 +455,35 @@
                 </div>
             </div>
 
+            <!-- Interactive Cyber Radar Graphic Strip -->
+            <div class="radar-banner-card scroll-reveal-item">
+                <div class="radar-svg-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" width="82" height="82">
+                        <circle cx="50" cy="50" r="44" fill="none" stroke="var(--border-color)" stroke-width="1"/>
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="var(--border-color)" stroke-dasharray="3 3" stroke-width="1"/>
+                        <circle cx="50" cy="50" r="16" fill="none" stroke="var(--border-color)" stroke-width="1"/>
+                        <line x1="50" y1="6" x2="50" y2="94" stroke="var(--border-color)" stroke-width="0.75"/>
+                        <line x1="6" y1="50" x2="94" y2="50" stroke="var(--border-color)" stroke-width="0.75"/>
+                        <g class="radar-sweep">
+                            <path d="M50,50 L50,6 A44,44 0 0,1 88,28 Z" fill="var(--cyber-cyan)" opacity="0.22"/>
+                            <line x1="50" y1="50" x2="50" y2="6" stroke="var(--cyber-cyan)" stroke-width="1.6"/>
+                        </g>
+                        <circle class="radar-ping" cx="68" cy="31" r="4" fill="var(--cyber-emerald)"/>
+                        <circle cx="68" cy="31" r="2.2" fill="#FFFFFF"/>
+                        <circle cx="33" cy="65" r="2" fill="var(--cyber-cyan)"/>
+                    </svg>
+                </div>
+                <div>
+                    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--cyber-cyan);letter-spacing:0.12em;margin-bottom:0.25rem;">
+                        [ACTIVE CAPABILITY MATRIX // CLICK ANY SKILL CHIP TO HIGHLIGHT]
+                    </div>
+                    <div style="font-size:0.9rem;color:var(--text-secondary);line-height:1.55;">
+                        Interactive skill inventory spanning offensive/defensive security tooling, full-stack engineering, and technical instruction.
+                    </div>
+                </div>
+                <span class="badge-tag badge-omniscient" style="white-space:nowrap;">4 DOMAINS</span>
+            </div>
+
             <div class="skills-container" id="skillsContainer">
                 <!-- Populated via main.js with Google Material Icons -->
             </div>
@@ -349,8 +502,24 @@
                         [05 // ACCREDITED DEFENSE CREDENTIALS]
                     </span>
                     <h2 class="section-heading">Certifications & Learning Paths</h2>
-                    <p class="section-desc">12 verified credentials across Google, Credly, TryHackMe, HackerRank, MUET Jamshoro, and the U.S. State Department.</p>
+                    <p class="section-desc">13 verified credentials across HackerRank, Google, Credly, TryHackMe, MUET Jamshoro, and the U.S. State Department.</p>
                 </div>
+            </div>
+
+            <!-- Interactive 3D Pyramid Shield Credential Banner -->
+            <div class="graphic-3d-banner slide-from-right">
+                <div class="graphic-3d-canvas-box">
+                    <canvas id="cert3DCanvas" width="140" height="140" aria-label="Interactive 3D Credential Pyramid"></canvas>
+                </div>
+                <div class="banner-copy-spaced" style="flex:1;">
+                    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--cyber-cyan);letter-spacing:0.12em;margin-bottom:0.25rem;">
+                        [VERIFIED CREDENTIAL LEDGER // 13 CERTIFICATIONS]
+                    </div>
+                    <div style="font-size:0.88rem;color:var(--text-secondary);">
+                        Industry-recognized badges from Google, Credly, TryHackMe, HackerRank, MUET Jamshoro, and the U.S. State Department.
+                    </div>
+                </div>
+                <span class="badge-tag badge-vip" style="white-space:nowrap;">100% VERIFIED</span>
             </div>
 
             <div class="certs-grid" id="certsGrid">
@@ -373,6 +542,22 @@
                     <h2 class="section-heading">In-Browser Terminal Emulator</h2>
                     <p class="section-desc">Interact directly with Kinza's command-line interface to inspect education, experience, project source code, and scanner demos.</p>
                 </div>
+            </div>
+
+            <!-- Interactive 3D Gyroscope / Torus Graphic Strip -->
+            <div class="graphic-3d-banner slide-from-left">
+                <div class="graphic-3d-canvas-box">
+                    <canvas id="terminal3DCanvas" width="160" height="160" aria-label="Interactive 3D Cyber Torus"></canvas>
+                </div>
+                <div style="flex:1;">
+                    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--cyber-cyan);letter-spacing:0.12em;margin-bottom:0.25rem;">
+                        [3D RUNTIME KERNEL // INTERACTIVE BASH SHELL]
+                    </div>
+                    <div style="font-size:0.88rem;color:var(--text-secondary);line-height:1.55;">
+                        Move cursor over the 3D wireframe gyroscope to steer the rotation speed, or run live commands below (`nmap`, `scan`, `projects`, `certs`).
+                    </div>
+                </div>
+                <span class="badge-tag badge-omniscient" style="white-space:nowrap;">3D ENGINE ACTIVE</span>
             </div>
 
             <!-- Quick command triggers -->
@@ -438,6 +623,22 @@
                     <h2 class="section-heading">Contact & Connect</h2>
                     <p class="section-desc">Reach out for cybersecurity analyst positions, penetration testing, technical training sessions, or software collaborations.</p>
                 </div>
+            </div>
+
+            <!-- Interactive 3D Crystal Shield Graphic Banner -->
+            <div class="graphic-3d-banner slide-from-right">
+                <div class="graphic-3d-canvas-box">
+                    <canvas id="contact3DCanvas" width="150" height="150" aria-label="Interactive 3D Security Crystal"></canvas>
+                </div>
+                <div style="flex:1;">
+                    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--cyber-cyan);letter-spacing:0.12em;margin-bottom:0.25rem;">
+                        [3D QUANTUM UPLINK // DIRECT ENCRYPTED CHANNEL]
+                    </div>
+                    <div style="font-size:0.88rem;color:var(--text-secondary);line-height:1.55;">
+                        Open for Cybersecurity Analyst, Researcher, Blockchain Developer, and Technical Instructor opportunities.
+                    </div>
+                </div>
+                <span class="badge-tag badge-vip" style="white-space:nowrap;">CHANNEL READY</span>
             </div>
 
             <div class="contact-wrapper">
@@ -510,7 +711,27 @@
                             </div>
                             <div>
                                 <div class="contact-label">GITHUB REPOSITORIES</div>
-                                <a href="https://github.com/kinza099" target="_blank" class="contact-val">github.com/kinza099</a>
+                                <a href="https://github.com/kinza099" target="_blank" rel="noopener noreferrer" class="contact-val">github.com/kinza099</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-card-item">
+                            <div class="contact-icon">
+                                <span class="material-symbols-outlined" style="font-size:1.8rem;color:var(--cyber-emerald);">verified</span>
+                            </div>
+                            <div>
+                                <div class="contact-label">CREDLY BADGES</div>
+                                <a href="https://www.credly.com/users/kinza-bughio/badges/credly" target="_blank" rel="noopener noreferrer" class="contact-val">credly.com/users/kinza-bughio/badges/credly</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-card-item">
+                            <div class="contact-icon">
+                                <span class="material-symbols-outlined" style="font-size:1.8rem;color:var(--cyber-purple);">code</span>
+                            </div>
+                            <div>
+                                <div class="contact-label">HACKERRANK PROFILE</div>
+                                <a href="https://www.hackerrank.com/profile/kinzapython" target="_blank" rel="noopener noreferrer" class="contact-val">hackerrank.com/profile/kinzapython</a>
                             </div>
                         </div>
                     </div>
@@ -540,7 +761,7 @@
                     <div class="htb-logo-cube" style="width:28px;height:28px;">
                         <div class="htb-logo-cube-inner" style="width:14px;height:14px;"></div>
                     </div>
-                    <span>KINZA BUGHIO // CYBERSECURITY ANALYST & INSTRUCTOR</span>
+                    <span>KINZA BUGHIO // CYBERSECURITY ANALYST, RESEARCHER & INSTRUCTOR</span>
                 </div>
                 <div class="footer-meta">
                     CYBERSECURITY DEFENSE PORTFOLIO • AUTHENTIC CREDENTIALS & CV
@@ -568,9 +789,9 @@
     </button>
 
     <!-- Scripts with Cache-Buster -->
-    <script src="js/data.js?v=20260918_07"></script>
-    <script src="js/terminal.js?v=20260918_07"></script>
-    <script src="js/main.js?v=20260918_07"></script>
-    <script src="js/interactions.js?v=20260918_07"></script>
+    <script src="js/data.js?v=20261223_13"></script>
+    <script src="js/terminal.js?v=20261223_13"></script>
+    <script src="js/main.js?v=20261223_13"></script>
+    <script src="js/interactions.js?v=20261223_13"></script>
 </body>
 </html>
