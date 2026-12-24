@@ -30,7 +30,7 @@ const HTB_DATA = {
 
     stats: [
         { label: "Technical Projects", value: 16, icon: "terminal", suffix: "" },
-        { label: "Certifications", value: 13, icon: "workspace_premium", suffix: "" },
+        { label: "Certifications", value: 14, icon: "workspace_premium", suffix: "" },
         { label: "Professional Roles", value: 3, icon: "work", suffix: "" },
         { label: "Comprehension Boost", value: 35, icon: "trending_up", suffix: "%" }
     ],
@@ -331,6 +331,12 @@ const HTB_DATA = {
             issuer: "U.S. State Department",
             date: "02/2019 – 01/2020",
             color: "#93C5FD"
+        },
+        {
+            title: "Sindh Blockchain Skills Development Initiative (SBSDI)",
+            issuer: "Sindh Higher Education Commission (Sindh HEC)",
+            date: "Jul 2026 – Nov 2026",
+            color: "#60A5FA"
         },
         {
             title: "Google Cybersecurity Professional Certificate",

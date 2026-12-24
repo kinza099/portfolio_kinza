@@ -37,7 +37,7 @@ class HtbTerminal {
                 action: () => this.cmdSkills()
             },
             certs: {
-                desc: "List all 13 verified certifications and credentials",
+                desc: "List all 14 verified certifications and credentials",
                 action: () => this.cmdCerts()
             },
             nmap: {
