@@ -249,7 +249,7 @@ function renderStats() {
 }
 
 // ==========================================================================
-// 5. WORK EXPERIENCE (ALL 3 ROLES)
+// 5. WORK EXPERIENCE (ALL 4 ROLES)
 // ==========================================================================
 function renderExperience() {
     const container = document.getElementById("experienceContainer");
