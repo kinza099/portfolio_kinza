@@ -25,7 +25,7 @@ class HtbTerminal {
                 action: () => this.cmdEducation()
             },
             experience: {
-                desc: "Show 4 professional roles (Blue Team Lead, PHP/Laravel, Awareness, NAVTTC)",
+                desc: "Show 3 professional roles (Blue Team Lead, PHP/Laravel, Awareness)",
                 action: () => this.cmdExperience()
             },
             projects: {
@@ -223,7 +223,7 @@ COURSEWORK  : ${ed.coursework}
     }
 
     cmdExperience() {
-        let text = "<strong>PROFESSIONAL WORK EXPERIENCE (4 ROLES):</strong><br><br>";
+        let text = "<strong>PROFESSIONAL WORK EXPERIENCE (3 ROLES):</strong><br><br>";
         HTB_DATA.experience.forEach(exp => {
             text += `  [ROLE] <span class="term-line-success">${exp.role}</span><br>`;
             text += `         Organization: <strong>${exp.organization}</strong> | Period: ${exp.duration} | Location: ${exp.location}<br>`;

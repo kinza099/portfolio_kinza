@@ -31,7 +31,7 @@ const HTB_DATA = {
     stats: [
         { label: "Technical Projects", value: 16, icon: "terminal", suffix: "" },
         { label: "Certifications", value: 14, icon: "workspace_premium", suffix: "" },
-        { label: "Professional Roles", value: 4, icon: "work", suffix: "" },
+        { label: "Professional Roles", value: 3, icon: "work", suffix: "" },
         { label: "Comprehension Boost", value: 35, icon: "trending_up", suffix: "%" }
     ],
 
@@ -69,18 +69,6 @@ const HTB_DATA = {
                 "Simplified complex security concepts including social engineering and malware into practical, relatable examples for non-technical audiences.",
                 "Educated participants on safe online practices and basic cyber hygiene using real-world case studies and interactive demonstrations.",
                 "Sessions delivered at multiple academic institutions across Sindh, Pakistan."
-            ]
-        },
-        {
-            role: "Instructional Support Assistant (Technical Training)",
-            organization: "National Vocational and Technical Training Commission (NAVTTC)",
-            duration: "2024 – 2025",
-            location: "Jamshoro",
-            highlights: [
-                "Assisted lead instructors in delivering NAVTTC-accredited technical training to cohorts of 20+ students in web development and programming.",
-                "Identified and resolved student code errors, logic bugs, and security misconfigurations during hands-on lab sessions.",
-                "Introduced learners to secure coding practices including input validation, session management, and protection against SQL injection and XSS attacks.",
-                "Supported curriculum delivery in collaboration with MUET Jamshoro and NAVTTC contributing to a nationally recognized technical training programme."
             ]
         }
     ],
